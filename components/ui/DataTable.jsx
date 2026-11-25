@@ -22,11 +22,11 @@ export default function DataTable({ columns, rows, rowKey = (r) => r.id, caption
             <tr key={rowKey(r)} style={delay(i)} className="animate-fade-up transition-colors even:bg-surface-2/50 hover:bg-brand-soft/60">
               {columns.map((c) => <td key={c.key} className={`px-3.5 py-3 align-middle ${ALIGN[c.align ?? "left"]} ${c.nowrap ? "whitespace-nowrap" : ""}`}>{c.cell(r)}</td>)}</tr>))}</tbody>
         </table></div></div>
-      <ul className="space-y-3 md:hidden">{rows.map((r, i) => (
-        <li key={rowKey(r)} style={delay(i)} className="card animate-fade-up p-4">
-          <div className="flex items-start justify-between gap-3"><div className="min-w-0 font-medium">{title?.cell(r)}</div><div className="shrink-0 text-right">{amount?.cell(r)}</div></div>
-          {rest.length > 0 && <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">{rest.map((c) => (<div key={c.key} className={c.wide ? "col-span-2" : ""}><dt className="text-xs text-muted">{c.header}</dt><dd className="min-w-0 break-words">{c.cell(r)}</dd></div>))}</dl>}
-          {actions && <div className="mt-3 flex justify-end gap-1 border-t border-line pt-3">{actions.cell(r)}</div>}
+      <ul className="space-y-2 md:hidden">{rows.map((r, i) => (
+        <li key={rowKey(r)} style={delay(i)} className="card animate-fade-up rounded-xl p-3">
+          <div className="flex items-start justify-between gap-2"><div className="min-w-0 text-sm font-medium leading-snug">{title?.cell(r)}</div><div className="shrink-0 text-right text-sm">{amount?.cell(r)}</div></div>
+          {rest.length > 0 && <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">{rest.map((c) => (<div key={c.key} className={`min-w-0 ${c.wide ? "col-span-2" : ""}`}><dt className="text-[10px] font-medium uppercase tracking-wide text-muted">{c.header}</dt><dd className="break-words text-[13px] leading-snug">{c.cell(r)}</dd></div>))}</dl>}
+          {actions && <div className="mt-1.5 flex justify-end gap-0.5 border-t border-line/60 pt-1">{actions.cell(r)}</div>}
         </li>))}</ul>
     </div>
   );

@@ -42,7 +42,7 @@ describe("main dashboard (/dashboard)", () => {
   it("has nothing else on it: no charts, tables, links or quick actions", () => {
     const { container } = draw();
     expect(container.querySelectorAll("table, a, canvas, [role=img]")).toHaveLength(0);
-    expect(container.querySelectorAll("button")).toHaveLength(5);          // only the five filter buttons
+    expect(container.querySelectorAll("button")).toHaveLength(6);          // the five period buttons plus the phone-only Filters toggle
   });
   it("shows a negative balance in red", () => {
     const { container } = draw("month", { ...data, balances: { availableMinor: -500 } }); expect(cards(container)[2].querySelector("p.text-danger")).not.toBeNull();

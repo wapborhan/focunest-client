@@ -9,6 +9,7 @@ import Select from "./ui/Select";
 import AccountSelect from "./ui/AccountSelect";
 import DatePicker from "./ui/DatePicker";
 import DataTable from "./ui/DataTable";
+import FilterBar from "./ui/FilterBar";
 import Pagination from "./ui/Pagination";
 import StatCard from "./ui/StatCard";
 import { api } from "@/lib/client-api";
@@ -25,6 +26,7 @@ export default function TransactionsView({ kind, query, data, totals, accounts, 
   const [qInput, setQInput] = useState(query.q ?? ""); const [form, setForm] = useState(null); const [del, setDel] = useState(null);
   // Typing is debounced so a search costs one server render, not one per keystroke.
   useEffect(() => { if ((query.q ?? "") === qInput.trim()) return; const t = setTimeout(() => update({ q: qInput.trim() }), 450); return () => clearTimeout(t); }, [qInput, query.q, update]);
+  const filterCount = [query.from, query.to, query.categoryId, query.accountId, query.q].filter(Boolean).length;
   const hasFilters = !!(query.from || query.to || query.categoryId || query.accountId || query.q);
   const clear = () => { setQInput(""); update({ from: "", to: "", categoryId: "", accountId: "", q: "" }); };
   const exportHref = `/api/transactions/export?${new URLSearchParams(Object.entries({ kind, from: query.from, to: query.to, categoryId: query.categoryId, accountId: query.accountId, q: query.q, sort: query.sort, dir: query.dir }).filter(([, v]) => v))}`;
@@ -45,6 +47,9 @@ export default function TransactionsView({ kind, query, data, totals, accounts, 
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-3 gap-3"><StatCard i={0} icon={CalendarCheck} title="Today" value={formatBDT(totals.today)} tone={tone} /><StatCard i={1} icon={CalendarDays} title="This month" value={formatBDT(totals.month)} tone={tone} /><StatCard i={2} icon={CalendarRange} title="This year" value={formatBDT(totals.year)} tone={tone} /></div>
+      <FilterBar count={filterCount} actions={<>
+        <a href={exportHref} aria-label="Export CSV" className="btn btn-ghost !px-3 sm:!px-4"><Download size={16} aria-hidden /><span className="hidden sm:inline">Export CSV</span></a>
+        <button onClick={() => setForm("new")} className="btn btn-primary"><Plus size={16} aria-hidden />{copy.add}</button></>}>
       <div className="card animate-fade-up space-y-3 p-4" style={{ "--i": 3 }}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2"><span className="lbl">Search</span><div className="relative"><Search size={16} aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
@@ -56,12 +61,10 @@ export default function TransactionsView({ kind, query, data, totals, accounts, 
         </div>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="w-full sm:w-52"><Select aria-label="Sort" value={`${query.sort}:${query.dir}`} onChange={(v) => { const [sort, dir] = v.split(":"); update({ sort, dir }); }} options={SORTS} /></div>
-          <div className="flex flex-wrap gap-2">
-            {hasFilters && <button onClick={clear} className="btn btn-ghost"><FilterX size={16} aria-hidden />Clear filters</button>}
-            <a href={exportHref} className="btn btn-ghost"><Download size={16} aria-hidden />Export CSV</a>
-            <button onClick={() => setForm("new")} className="btn btn-primary"><Plus size={16} aria-hidden />{copy.add}</button></div>
+          {hasFilters && <button onClick={clear} className="btn btn-ghost"><FilterX size={16} aria-hidden />Clear filters</button>}
         </div>
-      </div>
+        </div>
+      </FilterBar>
       <p className="text-sm text-muted">Total for this view <strong className={`text-base tabular-nums ${tone}`}>{formatBDT(data.totalAmountMinor)}</strong> from {data.total} {data.total === 1 ? "entry" : "entries"}</p>
       <DataTable columns={columns} rows={data.items} caption={`${copy.noun} entries`} loading={pending}
         empty={<><span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-soft text-primary"><Inbox aria-hidden /></span><p className="mt-4 font-semibold">{copy.empty}</p><p className="mt-1 text-muted">{copy.emptyHint}</p></>} />

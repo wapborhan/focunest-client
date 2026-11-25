@@ -30,6 +30,7 @@ npm run dev                    # http://localhost:3000
 - **Filters live in the URL** (`?from=…&categoryId=…&page=2`). Changing a filter is exactly one server render. Typing in search is debounced, identical URLs are skipped, and the previous results stay on screen (dimmed, with a progress bar) until the new ones arrive.
 - **Tabs that don't need new data make no request.** The Accounts page loads all accounts once, and switching between Cash, Bank and Mobile banking is instant.
 - **Saving, editing or deleting** calls the API once and then refreshes the server data once.
+- **Filters on phones:** every filter (income, expenses, lending, borrowing and the dashboard period filter) sits behind a **Filters** button on small screens and opens when tapped. On a desktop they are always visible. Add and Export stay visible either way. Table rows become compact cards on phones. See `components/ui/FilterBar.jsx`.
 - Set `NEXT_PUBLIC_SITE_URL` to your real domain **before building**. It is used for canonical links, Open Graph previews, `robots.txt` and the sitemap.
 
 ## 2. Scripts

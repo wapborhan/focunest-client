@@ -7,6 +7,7 @@ import { COPY, LoanForm, RepayForm } from "./LoanForms";
 import Select from "./ui/Select";
 import DatePicker from "./ui/DatePicker";
 import DataTable from "./ui/DataTable";
+import FilterBar from "./ui/FilterBar";
 import Pagination from "./ui/Pagination";
 import StatCard from "./ui/StatCard";
 import { formatBDT } from "@/lib/money";
@@ -22,6 +23,7 @@ export default function LoansView({ query, data, accounts }) {
   const router = useRouter(); const { update, pending } = useUrlFilters(); const dir = query.direction, c = COPY[dir], st = data.stats;
   const [qInput, setQInput] = useState(query.q ?? ""); const [dialog, setDialog] = useState(null);
   useEffect(() => { if ((query.q ?? "") === qInput.trim()) return; const t = setTimeout(() => update({ q: qInput.trim() }), 450); return () => clearTimeout(t); }, [qInput, query.q, update]);
+  const filterCount = [query.q, query.status, query.dueFrom, query.dueTo, query.overdue === "true"].filter(Boolean).length;
   const hasFilters = !!(query.q || query.status || query.dueFrom || query.dueTo || query.overdue === "true");
   const clear = () => { setQInput(""); update({ q: "", status: "", dueFrom: "", dueTo: "", overdue: "" }); };
   const done = () => { setDialog(null); router.refresh(); };
@@ -44,7 +46,7 @@ export default function LoansView({ query, data, accounts }) {
         <StatCard i={2} icon={Hourglass} title={dir === "lent" ? "Still owed to you" : "Still owed by you"} value={formatBDT(st.outstandingMinor)} tone={dir === "lent" ? "text-primary" : "text-danger"} />
         <StatCard i={3} icon={AlertTriangle} title="Overdue" value={`${st.overdueCount} ${st.overdueCount === 1 ? "loan" : "loans"}`} tone={st.overdueCount ? "text-danger" : ""} />
       </div>
-      <div className="flex justify-end"><button onClick={() => setDialog({ type: "new" })} className="btn btn-primary"><Plus size={16} aria-hidden />{c.add}</button></div>
+      <FilterBar count={filterCount} actions={<button onClick={() => setDialog({ type: "new" })} className="btn btn-primary"><Plus size={16} aria-hidden />{c.add}</button>}>
       <div className="card space-y-3 p-4"><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2"><span className="lbl">Person</span><div className="relative"><Search size={16} aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" /><input type="search" aria-label="Person" placeholder="Search by name" className="field pl-10" value={qInput} onChange={(e) => setQInput(e.target.value)} /></div></div>
         <div><span className="lbl">Status</span><Select aria-label="Status" value={query.status ?? ""} onChange={(v) => update({ status: v })} options={[{ value: "", label: "All statuses" }, ...Object.entries(STATUS).map(([value, label]) => ({ value, label }))]} /></div>
@@ -52,6 +54,7 @@ export default function LoansView({ query, data, accounts }) {
         <div><span className="lbl">Due to</span><DatePicker aria-label="Due to" clearable placeholder="Any" value={query.dueTo ?? ""} min={query.dueFrom} onChange={(v) => update({ dueTo: v })} /></div></div>
         <div className="flex flex-wrap items-center justify-between gap-3"><label className="flex items-center gap-2.5 text-sm"><input type="checkbox" className="h-4 w-4 accent-[#0f766e]" checked={query.overdue === "true"} onChange={(e) => update({ overdue: e.target.checked ? "true" : "" })} />Overdue only</label>
           {hasFilters && <button onClick={clear} className="btn btn-ghost"><FilterX size={16} aria-hidden />Clear filters</button>}</div></div>
+      </FilterBar>
       <DataTable columns={columns} rows={data.items} caption={`${c.tab} records`} loading={pending}
         empty={<><span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-soft text-primary"><Inbox aria-hidden /></span><p className="mt-4 font-semibold">No {c.noun} records match</p><p className="mt-1 text-muted">Add one, or clear the filters.</p></>} />
       <Pagination page={data.page} total={data.total} limit={data.limit} onPage={(p) => update({ page: p > 1 ? p : "" })} />
