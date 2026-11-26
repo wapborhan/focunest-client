@@ -1,2 +1,17 @@
-import ComingNext from "@/components/ComingNext";
-export default function Page() { return <ComingNext phase="a later module" note="Reserved. It will add its own collections without touching the ledger."/>; }
+import { loadIbadahPageData } from "@/lib/ibadat/page-data";
+import IbadahWorkspace from "@/components/ibadat/IbadahWorkspace";
+
+export const dynamic = "force-dynamic";
+
+export default async function Page({ searchParams }) {
+  const data = await loadIbadahPageData(searchParams);
+  return (
+    <IbadahWorkspace
+      view="overview"
+      initialDay={data.day}
+      initialSummary={data.summary}
+      initialSettings={data.settings}
+      initialAnalytics={data.analytics}
+    />
+  );
+}

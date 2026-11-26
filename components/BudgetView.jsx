@@ -12,6 +12,7 @@ import { api } from "@/lib/client-api";
 import { formatBDT } from "@/lib/money";
 import { fmtMonth, shiftMonth } from "@/lib/dates";
 import { useUrlFilters } from "@/lib/use-url-filters";
+import { useLanguage } from "./LanguageProvider";
 
 /** One sentence about pace: what you can spend per day, where this month is heading, or how a past month ended. */
 export function paceText(d) {
@@ -25,23 +26,24 @@ export function paceText(d) {
 
 export default function BudgetView({ data: d }) {
   const router = useRouter(); const { update, pending } = useUrlFilters();
+  const { lang, t } = useLanguage(); const b = t.budget, c = t.common;
   const [form, setForm] = useState(null); const [stop, setStop] = useState(null);   // form: { target } · stop: { name, categoryId }
   const o = d.overall, isCurrent = d.month === d.currentMonth;
   const go = (m) => update({ month: m === d.currentMonth ? "" : m });
   const over = d.overCount + (o?.source === "total" && o.status === "over" ? 1 : 0);
   async function confirmStop() {
-    try { await api(`/api/budgets?month=${d.month}${stop.categoryId ? `&categoryId=${stop.categoryId}` : ""}`, { method: "DELETE" }); toast.success("Budget stopped"); setStop(null); router.refresh(); }
+    try { await api(`/api/budgets?month=${d.month}${stop.categoryId ? `&categoryId=${stop.categoryId}` : ""}`, { method: "DELETE" }); toast.success(b.stopped); setStop(null); router.refresh(); }
     catch (e) { toast.error(e.message); setStop(null); }
   }
   const columns = [
-    { key: "c", header: "Category", role: "title", cell: (l) => (<><span className="font-medium">{l.nameEn}</span>{l.archived && <span className="badge ml-2 !bg-surface-3 !text-muted">Archived</span>}{l.nameBn && <span className="block text-xs text-muted">{l.nameBn}</span>}</>) },
-    { key: "b", header: "Budget", align: "right", nowrap: true, cell: (l) => (l.budgetMinor == null ? <span className="text-muted">No budget</span> : <span className="tabular-nums">{formatBDT(l.budgetMinor)}</span>) },
-    { key: "s", header: "Spent", align: "right", role: "amount", nowrap: true, cell: (l) => <span className="font-semibold tabular-nums">{formatBDT(l.spentMinor)}</span> },
-    { key: "r", header: "Remaining", align: "right", nowrap: true, cell: (l) => (l.remainingMinor == null ? "—" : <span className={`tabular-nums ${l.remainingMinor < 0 ? "text-danger" : ""}`}>{l.remainingMinor < 0 ? `Over by ${formatBDT(-l.remainingMinor)}` : formatBDT(l.remainingMinor)}</span>) },
-    { key: "u", header: "Used", cell: (l) => (l.budgetMinor == null ? <span className="text-muted">—</span> : (<div className="min-w-28"><span className="text-xs tabular-nums text-muted">{l.percent}%</span><BudgetBar percent={l.percent} status={l.status} label={`${l.nameEn} budget used`} className="mt-1" /></div>)) },
-    { key: "st", header: "Status", cell: (l) => <StatusBadge status={l.status} /> },
+    { key: "c", header: c.category, role: "title", cell: (l) => (<><span className="font-medium">{lang === "bn" && l.nameBn ? l.nameBn : l.nameEn}</span>{l.archived && <span className="badge ml-2 !bg-surface-3 !text-muted">{c.archived}</span>}{lang !== "bn" && l.nameBn && <span className="block text-xs text-muted">{l.nameBn}</span>}</>) },
+    { key: "b", header: b.budget, align: "right", nowrap: true, cell: (l) => (l.budgetMinor == null ? <span className="text-muted">{b.noBudget}</span> : <span className="tabular-nums">{formatBDT(l.budgetMinor)}</span>) },
+    { key: "s", header: b.spent, align: "right", role: "amount", nowrap: true, cell: (l) => <span className="font-semibold tabular-nums">{formatBDT(l.spentMinor)}</span> },
+    { key: "r", header: b.remaining, align: "right", nowrap: true, cell: (l) => (l.remainingMinor == null ? "—" : <span className={`tabular-nums ${l.remainingMinor < 0 ? "text-danger" : ""}`}>{l.remainingMinor < 0 ? `${b.overBy} ${formatBDT(-l.remainingMinor)}` : formatBDT(l.remainingMinor)}</span>) },
+    { key: "u", header: b.used, cell: (l) => (l.budgetMinor == null ? <span className="text-muted">—</span> : (<div className="min-w-28"><span className="text-xs tabular-nums text-muted">{l.percent}%</span><BudgetBar percent={l.percent} status={l.status} label={`${l.nameEn} budget used`} className="mt-1" /></div>)) },
+    { key: "st", header: c.status, cell: (l) => <StatusBadge status={l.status} /> },
     { key: "a", role: "actions", align: "right", cell: (l) => (l.budgetMinor == null
-      ? <button onClick={() => setForm({ target: l.categoryId })} className="btn btn-ghost whitespace-nowrap !px-3 !py-1.5">Set budget</button>
+      ? <button onClick={() => setForm({ target: l.categoryId })} className="btn btn-ghost whitespace-nowrap !px-3 !py-1.5">{b.setBudget}</button>
       : <div className="flex justify-end gap-1"><button aria-label={`Edit ${l.nameEn} budget`} onClick={() => setForm({ target: l.categoryId })} className="icon-btn"><Pencil size={16} /></button>
         <button aria-label={`Stop ${l.nameEn} budget`} onClick={() => setStop({ name: l.nameEn, categoryId: l.categoryId })} className="icon-btn hover:!bg-danger-soft hover:!text-danger"><Ban size={16} /></button></div>) },
   ];
@@ -53,15 +55,15 @@ export default function BudgetView({ data: d }) {
           <span aria-live="polite" className="min-w-40 px-2 text-center font-semibold">{fmtMonth(d.month)}</span>
           <button aria-label="Next month" onClick={() => go(shiftMonth(d.month, 1))} className="icon-btn"><ChevronRight size={18} /></button>
         </div>
-        <div className="flex gap-2">{!isCurrent && <button onClick={() => go(d.currentMonth)} className="btn btn-ghost">This month</button>}
-          <button onClick={() => setForm({ target: null })} className="btn btn-primary"><Plus size={16} aria-hidden />Set budget</button></div>
+        <div className="flex gap-2">{!isCurrent && <button onClick={() => go(d.currentMonth)} className="btn btn-ghost">{c.thisMonth}</button>}
+          <button onClick={() => setForm({ target: null })} className="btn btn-primary"><Plus size={16} aria-hidden />{b.setBudget}</button></div>
       </div>
 
       <div className={`grid grid-cols-2 gap-3 transition-opacity lg:grid-cols-4 ${pending ? "opacity-60" : ""}`}>
-        <StatCard i={0} icon={TrendingDown} title="Spent" value={formatBDT(d.totalSpentMinor)} note={fmtMonth(d.month)} />
-        <StatCard i={1} icon={Target} title={o ? (o.source === "total" ? "Overall budget" : "Category budgets") : "Budget"} value={o ? formatBDT(o.budgetMinor) : "Not set"} note={o ? (o.source === "total" ? `Since ${fmtMonth(o.since)}` : "Sum of your category budgets") : "Set a limit to start tracking"} />
-        <StatCard i={2} icon={Wallet} title={o && o.remainingMinor < 0 ? "Over by" : "Remaining"} value={o ? formatBDT(Math.abs(o.remainingMinor)) : "—"} tone={o ? (o.remainingMinor < 0 ? "text-danger" : "text-primary") : ""} />
-        <StatCard i={3} icon={AlertTriangle} title="Over limit" value={`${over} ${over === 1 ? "budget" : "budgets"}`} tone={over ? "text-danger" : ""} note={d.unbudgetedSpentMinor > 0 ? `${formatBDT(d.unbudgetedSpentMinor)} spent with no budget` : undefined} />
+        <StatCard i={0} icon={TrendingDown} title={b.spent} value={formatBDT(d.totalSpentMinor)} note={fmtMonth(d.month)} />
+        <StatCard i={1} icon={Target} title={o ? (o.source === "total" ? b.overallBudget : b.categoryBudgets) : b.budget} value={o ? formatBDT(o.budgetMinor) : b.notSet} note={o ? (o.source === "total" ? `${b.since} ${fmtMonth(o.since)}` : b.sumCategories) : b.setLimitHint} />
+        <StatCard i={2} icon={Wallet} title={o && o.remainingMinor < 0 ? b.overBy : b.remaining} value={o ? formatBDT(Math.abs(o.remainingMinor)) : "—"} tone={o ? (o.remainingMinor < 0 ? "text-danger" : "text-primary") : ""} />
+        <StatCard i={3} icon={AlertTriangle} title={b.overLimit} value={`${over} ${over === 1 ? b.budgetSingular : b.budgetPlural}`} tone={over ? "text-danger" : ""} note={d.unbudgetedSpentMinor > 0 ? `${formatBDT(d.unbudgetedSpentMinor)} ${b.unbudgetedSpent}` : undefined} />
       </div>
 
       {o ? (
