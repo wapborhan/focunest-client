@@ -14,6 +14,10 @@ import {
   updateSawmSchema,
   updateDhikrSchema,
   updateAmalSchema,
+  addReadingSchema,
+  deleteReadingSchema,
+  createBookSchema,
+  updateBookSchema,
   updateSettingsSchema,
 } from "@/lib/schemas/ibadat";
 
@@ -74,6 +78,27 @@ describe("Ibadah pure unit tests & schemas", () => {
       updateDhikrSchema.parse({ date: "2026-11-26", key: "subhanallah", action: "increment", delta: 1 })
     ).toBeTruthy();
     expect(updateAmalSchema.parse({ date: "2026-11-26", key: "tahajjud", completed: true })).toBeTruthy();
+    expect(
+      addReadingSchema.parse({
+        date: "2026-11-27",
+        category: "quran",
+        source: "Surah Al-Kahf",
+        pages: 12,
+        minutes: 25,
+        note: "Ayah 1-50",
+      })
+    ).toBeTruthy();
+    expect(deleteReadingSchema.parse({ date: "2026-11-27", id: "rd_123" })).toBeTruthy();
+    expect(
+      createBookSchema.parse({
+        title: "Ar-Raheeq Al-Makhtum",
+        author: "Safiur Rahman Mubarakpuri",
+        category: "islamic_book",
+        totalPages: 600,
+        purchaseAmount: 450,
+      })
+    ).toBeTruthy();
+    expect(updateBookSchema.parse({ id: "book_1", readPages: 120 })).toBeTruthy();
     expect(updateSettingsSchema.parse({ language: "bn", dhikrDailyGoal: 500 })).toBeTruthy();
   });
 

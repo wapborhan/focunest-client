@@ -18,12 +18,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wapborhan/daily-app-client.git"
+    "url": "git+https://github.com/wapborhan/focunest-client.git"
   },
   "bugs": {
-    "url": "https://github.com/wapborhan/daily-app-client/issues"
+    "url": "https://github.com/wapborhan/focunest-client/issues"
   },
-  "homepage": "https://github.com/wapborhan/daily-app-client#readme",
+  "homepage": "https://github.com/wapborhan/focunest-client#readme",
   "engines": {
     "node": ">=20.0.0"
   },

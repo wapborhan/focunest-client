@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import DatePicker from "@/components/ui/DatePicker";
 import { useLanguage } from "@/components/layout/LanguageProvider";
 import { api } from "@/lib/client-api";
-import { addDays } from "@/lib/dates";
+import { addDays, dhakaToday } from "@/lib/dates";
 import { LABELS } from "@/lib/ibadat/constants";
 import IbadahDashboard from "./IbadahDashboard";
 import SalahTracker, { LiveSalahBanner } from "./SalahTracker";
@@ -17,15 +17,18 @@ import PrayerTimesBar from "./PrayerTimesBar";
 import SawmTracker from "./SawmTracker";
 import DhikrTracker from "./DhikrTracker";
 import AmalTracker from "./AmalTracker";
+import ReadingTracker from "./ReadingTracker";
+import BooksLibraryView from "./BooksLibraryView";
 import IbadahAnalytics from "./IbadahAnalytics";
 
-export default function IbadahWorkspace({ view = "overview", initialDay, initialSummary, initialSettings, initialAnalytics }) {
+export default function IbadahWorkspace({ view = "overview", initialDay, initialSummary, initialSettings, initialAnalytics, initialBooks = [] }) {
   const router = useRouter();
   const pathname = usePathname();
   const [day, setDay] = useState(initialDay);
   const [summary, setSummary] = useState(initialSummary);
   const [settings, setSettings] = useState(initialSettings);
   const [analytics, setAnalytics] = useState(initialAnalytics);
+  const [books, setBooks] = useState(initialBooks);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -33,7 +36,8 @@ export default function IbadahWorkspace({ view = "overview", initialDay, initial
     setSummary(initialSummary);
     setSettings(initialSettings);
     setAnalytics(initialAnalytics);
-  }, [initialDay, initialSummary, initialSettings, initialAnalytics]);
+    setBooks(initialBooks);
+  }, [initialDay, initialSummary, initialSettings, initialAnalytics, initialBooks]);
 
   const { lang } = useLanguage();
   const t = LABELS[lang];
@@ -144,6 +148,113 @@ export default function IbadahWorkspace({ view = "overview", initialDay, initial
     [day.date, refreshAnalytics]
   );
 
+  const handleAddReading = useCallback(
+    async (payload) => {
+      setSaving(true);
+      try {
+        const res = await api("/api/ibadat/reading", {
+          method: "POST",
+          body: { date: day.date, ...payload },
+        });
+        setDay(res.day);
+        setSummary(res.summary);
+        if (payload.bookId) {
+          const nextBooks = await api("/api/ibadat/books");
+          setBooks(nextBooks);
+        }
+        await refreshAnalytics(day.date);
+        toast.success(lang === "bn" ? "পড়া সংরক্ষিত হয়েছে" : "Reading logged");
+        return true;
+      } catch (err) {
+        toast.error(err.message);
+        return false;
+      } finally {
+        setSaving(false);
+      }
+    },
+    [day.date, lang, refreshAnalytics]
+  );
+
+  const handleCreateBook = useCallback(async (payload) => {
+    setSaving(true);
+    try {
+      const created = await api("/api/ibadat/books", { method: "POST", body: payload });
+      setBooks((prev) => [created, ...prev]);
+      toast.success(lang === "bn" ? "বই যোগ করা হয়েছে" : "Book added");
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }, [lang]);
+
+  const handleUpdateBook = useCallback(async (payload) => {
+    setSaving(true);
+    try {
+      const updated = await api("/api/ibadat/books", { method: "PATCH", body: payload });
+      if (updated) {
+        setBooks((prev) => prev.map((b) => (b.id === updated.id ? updated : b)));
+        toast.success(lang === "bn" ? "বই আপডেট হয়েছে" : "Book updated");
+        return true;
+      }
+      return false;
+    } catch (err) {
+      toast.error(err.message);
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  }, [lang]);
+
+  const handleReadAgainBook = useCallback(async (id) => {
+    setSaving(true);
+    try {
+      const updated = await api("/api/ibadat/books", {
+        method: "PATCH",
+        body: { id, action: "read_again" },
+      });
+      if (updated) {
+        setBooks((prev) => prev.map((b) => (b.id === updated.id ? updated : b)));
+        toast.success(lang === "bn" ? "আবার পড়ার জন্য প্রস্তুত" : "Ready to read again");
+      }
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }, [lang]);
+
+  const handleDeleteBook = useCallback(async (id) => {
+    setSaving(true);
+    try {
+      await api(`/api/ibadat/books?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+      setBooks((prev) => prev.filter((b) => b.id !== id));
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }, []);
+
+  const handleDeleteReading = useCallback(
+    async (id) => {
+      setSaving(true);
+      try {
+        const res = await api(`/api/ibadat/reading?date=${day.date}&id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+        });
+        setDay(res.day);
+        setSummary(res.summary);
+        await refreshAnalytics(day.date);
+      } catch (err) {
+        toast.error(err.message);
+      } finally {
+        setSaving(false);
+      }
+    },
+    [day.date, refreshAnalytics]
+  );
+
   const handleUpdateSettings = useCallback(
     async (payload) => {
       setSaving(true);
@@ -176,6 +287,12 @@ export default function IbadahWorkspace({ view = "overview", initialDay, initial
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <span className="badge px-3 py-1.5 text-xs font-semibold">
+            {new Intl.DateTimeFormat(lang === "bn" ? "bn-BD" : "en-US", {
+              weekday: "long",
+              timeZone: "UTC",
+            }).format(new Date(`${day.date}T00:00:00Z`))}
+          </span>
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -196,12 +313,20 @@ export default function IbadahWorkspace({ view = "overview", initialDay, initial
             >
               <ChevronRight size={16} aria-hidden />
             </button>
+            <button
+              type="button"
+              disabled={day.date === dhakaToday()}
+              onClick={() => handleSelectDate(dhakaToday())}
+              className="btn btn-ghost px-3 py-2 text-xs"
+            >
+              {t.common.today}
+            </button>
           </div>
         </div>
       </div>
 
       {/* Live Prayer Times / Current & Next Salah Banner */}
-      {view === "overview" ? (
+      {view === "overview" && (
         <PrayerTimesBar
           date={day.date}
           lang={lang}
@@ -209,7 +334,8 @@ export default function IbadahWorkspace({ view = "overview", initialDay, initial
           school={settings?.prayerSchool}
           onChangeLocation={handleUpdateSettings}
         />
-      ) : (
+      )}
+      {view === "salah" && (
         <LiveSalahBanner
           date={day.date}
           lang={lang}
@@ -274,6 +400,36 @@ export default function IbadahWorkspace({ view = "overview", initialDay, initial
             onUpdateAmal={handleUpdateAmal}
             onUpdateSettings={handleUpdateSettings}
             saving={saving}
+          />
+        )}
+        {view === "reading" && (
+          <ReadingTracker
+            day={day}
+            summary={summary}
+            settings={settings}
+            analytics={analytics}
+            books={books}
+            lang={lang}
+            onAddReading={handleAddReading}
+            onDeleteReading={handleDeleteReading}
+            onCreateBook={handleCreateBook}
+            onUpdateBook={handleUpdateBook}
+            onReadAgainBook={handleReadAgainBook}
+            onDeleteBook={handleDeleteBook}
+            onUpdateSettings={handleUpdateSettings}
+            saving={saving}
+          />
+        )}
+        {view === "books" && (
+          <BooksLibraryView
+            books={books}
+            lang={lang}
+            onCreateBook={handleCreateBook}
+            onUpdateBook={handleUpdateBook}
+            onReadAgainBook={handleReadAgainBook}
+            onDeleteBook={handleDeleteBook}
+            saving={saving}
+            date={day.date}
           />
         )}
         {view === "analytics" && (
