@@ -7,7 +7,7 @@ import Select from "@/components/ui/Select";
 import DatePicker from "@/components/ui/DatePicker";
 import DataTable from "@/components/ui/DataTable";
 import Pagination from "@/components/ui/Pagination";
-import Dialog from "@/components/Dialog";
+import Dialog from "@/components/ui/Dialog";
 import { flat, parseQuery } from "@/lib/search-params";
 import { listTransactionsQuery } from "@/lib/schemas/transaction";
 afterEach(cleanup);

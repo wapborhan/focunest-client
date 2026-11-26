@@ -3,14 +3,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeftRight, ArrowRight, Info } from "lucide-react";
 import TransferForm from "./TransferForm";
-import DataTable from "./ui/DataTable";
-import Pagination from "./ui/Pagination";
-import StatCard from "./ui/StatCard";
-import ProviderIcon from "./ui/ProviderIcon";
+import DataTable from "../ui/DataTable";
+import Pagination from "../ui/Pagination";
+import StatCard from "../ui/StatCard";
+import ProviderIcon from "../ui/ProviderIcon";
 import { formatBDT } from "@/lib/money";
 import { formatDhaka } from "@/lib/dates";
 import { useUrlFilters } from "@/lib/use-url-filters";
-import { useLanguage } from "./LanguageProvider";
+import { useLanguage } from "../layout/LanguageProvider";
 
 const Side = ({ x }) => (<div className="flex min-w-0 items-center gap-2"><ProviderIcon kind={x?.type} code={x?.providerCode} name={x?.provider ?? x?.name} size={22} />
   <span className="truncate">{x?.provider ? `${x.provider} · ${x.name}` : x?.name}</span></div>);

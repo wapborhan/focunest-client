@@ -3,7 +3,7 @@ import { parseQuery } from "@/lib/search-params";
 import { listTransfersQuery } from "@/lib/schemas/transfer";
 import { listTransfers } from "@/lib/services/transfers";
 import { listAccounts } from "@/lib/services/accounts";
-import TransfersView from "@/components/TransfersView";
+import TransfersView from "@/components/cash/TransfersView";
 export const metadata = { title: "Transfers" };
 export default async function Page({ searchParams }) {
   const user = await requirePageUser();

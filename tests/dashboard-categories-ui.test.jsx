@@ -6,8 +6,8 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }), use
 vi.mock("recharts", async () => { const React = await import("react"); const C = ({ children }) => React.createElement("div", null, children); return { ResponsiveContainer: C, BarChart: C, LineChart: C, Bar: C, Line: C, XAxis: C, YAxis: C, Tooltip: C, Legend: C, CartesianGrid: C, ReferenceLine: C }; });
 const apiMock = vi.fn();
 vi.mock("@/lib/client-api", () => ({ api: (...a) => apiMock(...a) }));
-import DashboardView from "@/components/DashboardView";
-import CategoriesView from "@/components/CategoriesView";
+import DashboardView from "@/components/cash/DashboardView";
+import CategoriesView from "@/components/cash/CategoriesView";
 Element.prototype.scrollIntoView = vi.fn();
 afterEach(() => { cleanup(); apiMock.mockReset(); });
 

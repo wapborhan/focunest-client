@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check, Languages } from "lucide-react";
-import Popover from "./ui/Popover";
+import Popover from "../ui/Popover";
 import { useLanguage } from "./LanguageProvider";
 
 const LANGUAGES = [

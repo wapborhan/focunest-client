@@ -1,6 +1,6 @@
 "use client";
 import { Sparkles } from "lucide-react";
-import { useLanguage } from "./LanguageProvider";
+import { useLanguage } from "../layout/LanguageProvider";
 
 export default function ComingNext({ phase, note }) {
   const { lang, t } = useLanguage();

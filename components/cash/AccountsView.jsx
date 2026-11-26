@@ -6,17 +6,17 @@ import { toast } from "sonner";
 import { Plus, Pencil, Archive, ArrowLeftRight, Banknote, Building2, Smartphone, Wallet, Layers, ChevronDown, PowerOff } from "lucide-react";
 import AccountForm from "./AccountForm";
 import TransferForm from "./TransferForm";
-import Dialog from "./Dialog";
-import DataTable from "./ui/DataTable";
-import Popover from "./ui/Popover";
-import AccountNumber from "./ui/AccountNumber";
-import StatCard from "./ui/StatCard";
-import { AccountIcon } from "./ui/ProviderIcon";
+import Dialog from "../ui/Dialog";
+import DataTable from "../ui/DataTable";
+import Popover from "../ui/Popover";
+import AccountNumber from "../ui/AccountNumber";
+import StatCard from "../ui/StatCard";
+import { AccountIcon } from "../ui/ProviderIcon";
 import { api } from "@/lib/client-api";
 import { formatBDT } from "@/lib/money";
 import { formatDhaka } from "@/lib/dates";
 import { SUBTYPE_LABEL, CARD_LABEL, TYPE_LABEL } from "@/lib/account-display";
-import { useLanguage } from "./LanguageProvider";
+import { useLanguage } from "../layout/LanguageProvider";
 
 const TABS = [
   ["all", Layers],

@@ -1,6 +1,32 @@
 {
-  "name": "my-life-manager",
+  "name": "focunest",
+  "version": "1.0.0",
   "private": true,
+  "description": "A personal finance and Islamic worship (Ibadah) companion built with Next.js, MongoDB, Tailwind CSS, and Firebase Auth.",
+  "license": "MIT",
+  "author": "wapborhan",
+  "keywords": [
+    "focunest",
+    "nextjs",
+    "personal-finance",
+    "ibadah-tracker",
+    "salah-tracker",
+    "tasbih",
+    "mongodb",
+    "tailwindcss",
+    "bangla"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wapborhan/daily-app-client.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wapborhan/daily-app-client/issues"
+  },
+  "homepage": "https://github.com/wapborhan/daily-app-client#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

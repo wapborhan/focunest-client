@@ -1,8 +1,8 @@
 "use client";
 import { TrendingUp, TrendingDown, Wallet, HandCoins, Landmark } from "lucide-react";
-import StatCard from "./ui/StatCard";
+import StatCard from "../ui/StatCard";
 import { formatBDT } from "@/lib/money";
-import { useLanguage } from "./LanguageProvider";
+import { useLanguage } from "../layout/LanguageProvider";
 
 /** The five cards of the main dashboard. `periodNote` says which period income and expenses cover. */
 export default function OverviewCards({ data, periodNote = "Selected period" }) {

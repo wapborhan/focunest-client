@@ -5,7 +5,7 @@ import { listTransactions, periodTotals } from "@/lib/services/transactions";
 import { listAccounts } from "@/lib/services/accounts";
 import { listCategories } from "@/lib/services/categories";
 import { getBudgetHints } from "@/lib/services/budgets";
-import TransactionsView from "../TransactionsView";
+import TransactionsView from "../cash/TransactionsView";
 /** Server component: reads the URL filters, loads everything in parallel on the server, hands plain data to the client view. */
 export default async function TransactionsPage({ kind, searchParams }) {
   const user = await requirePageUser();

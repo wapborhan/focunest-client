@@ -5,8 +5,8 @@ import userEvent from "@testing-library/user-event";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), replace: vi.fn() }), usePathname: () => "/x", useSearchParams: () => new URLSearchParams() }));
 const apiMock = vi.fn();
 vi.mock("@/lib/client-api", () => ({ api: (...a) => apiMock(...a) }));
-import LoansView from "@/components/LoansView";
-import AccountsView from "@/components/AccountsView";
+import LoansView from "@/components/cash/LoansView";
+import AccountsView from "@/components/cash/AccountsView";
 Element.prototype.scrollIntoView = vi.fn();
 afterEach(() => { cleanup(); apiMock.mockReset(); });
 

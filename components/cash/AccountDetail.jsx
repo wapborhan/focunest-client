@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import { ArrowLeft, Scale, Rocket, ArrowDownToLine, ArrowUpFromLine, ArrowLeftRight, HandCoins } from "lucide-react";
-import DataTable from "./ui/DataTable";
-import Pagination from "./ui/Pagination";
-import StatCard from "./ui/StatCard";
-import { AccountIcon } from "./ui/ProviderIcon";
-import AccountNumber from "./ui/AccountNumber";
+import DataTable from "../ui/DataTable";
+import Pagination from "../ui/Pagination";
+import StatCard from "../ui/StatCard";
+import { AccountIcon } from "../ui/ProviderIcon";
+import AccountNumber from "../ui/AccountNumber";
 import { SUBTYPE_LABEL, CARD_LABEL } from "@/lib/account-display";
 import { formatBDT } from "@/lib/money";
 import { formatDhaka } from "@/lib/dates";

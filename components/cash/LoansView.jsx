@@ -4,17 +4,17 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Plus, Search, FilterX, Eye, HandCoins, AlertTriangle, Landmark, Inbox, CheckCircle2, Hourglass } from "lucide-react";
 import { COPY, LoanForm, RepayForm } from "./LoanForms";
-import Select from "./ui/Select";
-import DatePicker from "./ui/DatePicker";
-import DataTable from "./ui/DataTable";
-import FilterBar from "./ui/FilterBar";
-import Pagination from "./ui/Pagination";
-import StatCard from "./ui/StatCard";
+import Select from "../ui/Select";
+import DatePicker from "../ui/DatePicker";
+import DataTable from "../ui/DataTable";
+import FilterBar from "../ui/FilterBar";
+import Pagination from "../ui/Pagination";
+import StatCard from "../ui/StatCard";
 import { formatBDT } from "@/lib/money";
 import { loanHref } from "@/lib/loan-routes";
 import { formatDhaka } from "@/lib/dates";
 import { useUrlFilters } from "@/lib/use-url-filters";
-import { useLanguage } from "./LanguageProvider";
+import { useLanguage } from "../layout/LanguageProvider";
 
 export const StatusBadge = ({ l }) => {
   const { t } = useLanguage();

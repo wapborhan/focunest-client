@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check, Monitor, Moon, Sun, SunMoon } from "lucide-react";
-import Popover from "./ui/Popover";
+import Popover from "../ui/Popover";
 import { useTheme } from "./ThemeProvider";
 import { useLanguage } from "./LanguageProvider";
 export const THEMES = [["light", Sun], ["dark", Moon], ["system", Monitor]];

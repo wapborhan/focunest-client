@@ -1,5 +1,5 @@
 import { requirePageUser } from "@/lib/auth";
-import SettingsView from "@/components/SettingsView";
+import SettingsView from "@/components/layout/SettingsView";
 export const metadata = { title: "Settings" };
 export default async function Page() {
   const u = await requirePageUser();

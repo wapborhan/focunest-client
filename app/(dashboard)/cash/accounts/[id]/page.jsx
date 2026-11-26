@@ -2,7 +2,7 @@ import { requirePageUser } from "@/lib/auth";
 import { parseQuery } from "@/lib/search-params";
 import { historyQuery } from "@/lib/schemas/account";
 import { getAccount, getAccountHistory } from "@/lib/services/accounts";
-import AccountDetail from "@/components/AccountDetail";
+import AccountDetail from "@/components/cash/AccountDetail";
 import { notFound } from "next/navigation";
 export const metadata = { title: "Account" };
 export default async function Page({ params, searchParams }) {

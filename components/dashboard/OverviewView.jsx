@@ -2,13 +2,13 @@
 import { Flame } from "lucide-react";
 import OverviewCards from "./OverviewCards";
 import PeriodFilter, { periodNote } from "./PeriodFilter";
-import WorshipModulesGrid from "./ibadat/WorshipModulesGrid";
-import PrayerStreaks from "./ibadat/PrayerStreaks";
-import PrayerTimesBar from "./ibadat/PrayerTimesBar";
+import WorshipModulesGrid from "../ibadat/WorshipModulesGrid";
+import PrayerStreaks from "../ibadat/PrayerStreaks";
+import PrayerTimesBar from "../ibadat/PrayerTimesBar";
 import { api } from "@/lib/client-api";
 import { LABELS } from "@/lib/ibadat/constants";
 import { useUrlFilters } from "@/lib/use-url-filters";
-import { useLanguage } from "./LanguageProvider";
+import { useLanguage } from "../layout/LanguageProvider";
 /** The whole main dashboard: the period filter, five cards, worship modules, and prayer-wise streaks. */
 export default function OverviewView({ data, preset, ibadat }) {
   const { update, pending } = useUrlFilters();

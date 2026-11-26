@@ -1,7 +1,7 @@
 import { Hind_Siliguri } from "next/font/google";
-import ThemeProvider from "@/components/ThemeProvider";
-import LanguageProvider from "@/components/LanguageProvider";
-import ThemedToaster from "@/components/ThemedToaster";
+import ThemeProvider from "@/components/layout/ThemeProvider";
+import LanguageProvider from "@/components/layout/LanguageProvider";
+import ThemedToaster from "@/components/layout/ThemedToaster";
 import { THEME_SCRIPT } from "@/lib/theme-script";
 import "./globals.css";
 const hind = Hind_Siliguri({

@@ -6,12 +6,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Plus, Pencil, Archive, ArchiveRestore, ArrowDownToLine, ArrowUpFromLine, Tags } from "lucide-react";
-import Dialog from "./Dialog";
-import Field from "./ui/Field";
-import DataTable from "./ui/DataTable";
-import StatCard from "./ui/StatCard";
+import Dialog from "../ui/Dialog";
+import Field from "../ui/Field";
+import DataTable from "../ui/DataTable";
+import StatCard from "../ui/StatCard";
 import { api } from "@/lib/client-api";
-import { useLanguage } from "./LanguageProvider";
+import { useLanguage } from "../layout/LanguageProvider";
 
 const KINDS = {
   income: ["incomeTitle", ArrowDownToLine, "incomeNoun"],

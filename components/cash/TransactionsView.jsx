@@ -15,20 +15,20 @@ import {
   CalendarCheck,
 } from "lucide-react";
 import TransactionForm from "./TransactionForm";
-import Dialog from "./Dialog";
-import Select from "./ui/Select";
-import AccountSelect from "./ui/AccountSelect";
-import DatePicker from "./ui/DatePicker";
-import DataTable from "./ui/DataTable";
-import FilterBar from "./ui/FilterBar";
-import Pagination from "./ui/Pagination";
-import StatCard from "./ui/StatCard";
+import Dialog from "../ui/Dialog";
+import Select from "../ui/Select";
+import AccountSelect from "../ui/AccountSelect";
+import DatePicker from "../ui/DatePicker";
+import DataTable from "../ui/DataTable";
+import FilterBar from "../ui/FilterBar";
+import Pagination from "../ui/Pagination";
+import StatCard from "../ui/StatCard";
 import { api } from "@/lib/client-api";
 import { formatBDT } from "@/lib/money";
 import { formatDhaka } from "@/lib/dates";
 import { KIND_COPY } from "@/lib/tx-labels";
 import { useUrlFilters } from "@/lib/use-url-filters";
-import { useLanguage } from "./LanguageProvider";
+import { useLanguage } from "../layout/LanguageProvider";
 
 export default function TransactionsView({
   kind,

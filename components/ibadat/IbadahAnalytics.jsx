@@ -12,7 +12,7 @@ import {
   YAxis,
 } from "recharts";
 import StatCard from "@/components/ui/StatCard";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/components/layout/ThemeProvider";
 import { chartColors } from "@/lib/chart-colors";
 import { LABELS } from "@/lib/ibadat/constants";
 

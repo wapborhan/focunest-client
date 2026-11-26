@@ -6,18 +6,18 @@ import { ArrowDownToLine, ArrowUpFromLine, HandCoins, Landmark, TrendingUp, Tren
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import QuickAdd from "./QuickAdd";
 import BudgetPanel from "./BudgetPanel";
-import PeriodFilter from "./PeriodFilter";
-import DataTable from "./ui/DataTable";
-import StatCard from "./ui/StatCard";
-import { AccountIcon } from "./ui/ProviderIcon";
+import PeriodFilter from "../dashboard/PeriodFilter";
+import DataTable from "../ui/DataTable";
+import StatCard from "../ui/StatCard";
+import { AccountIcon } from "../ui/ProviderIcon";
 import { accountMeta } from "@/lib/account-display";
 import { formatBDT } from "@/lib/money";
 import { loanHref } from "@/lib/loan-routes";
 import { formatDhaka } from "@/lib/dates";
 import { KIND_LABEL } from "@/lib/tx-labels";
 import { useUrlFilters } from "@/lib/use-url-filters";
-import { useTheme } from "./ThemeProvider";
-import { useLanguage } from "./LanguageProvider";
+import { useTheme } from "../layout/ThemeProvider";
+import { useLanguage } from "../layout/LanguageProvider";
 import { chartColors } from "@/lib/chart-colors";
 
 const ACTIONS = [

@@ -2,8 +2,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import ThemeProvider, { useTheme } from "@/components/ThemeProvider";
-import ThemeSwitcher, { ThemeChoice } from "@/components/ThemeSwitcher";
+import ThemeProvider, { useTheme } from "@/components/layout/ThemeProvider";
+import ThemeSwitcher, { ThemeChoice } from "@/components/layout/ThemeSwitcher";
 import { THEME_SCRIPT, THEME_KEY } from "@/lib/theme-script";
 import { chartColors } from "@/lib/chart-colors";
 

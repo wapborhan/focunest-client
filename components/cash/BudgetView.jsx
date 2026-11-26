@@ -5,14 +5,14 @@ import { toast } from "sonner";
 import { AlertTriangle, Ban, ChevronLeft, ChevronRight, Pencil, PiggyBank, Plus, Target, TrendingDown, Wallet } from "lucide-react";
 import BudgetBar, { StatusBadge } from "./BudgetBar";
 import BudgetForm from "./BudgetForm";
-import Dialog from "./Dialog";
-import DataTable from "./ui/DataTable";
-import StatCard from "./ui/StatCard";
+import Dialog from "../ui/Dialog";
+import DataTable from "../ui/DataTable";
+import StatCard from "../ui/StatCard";
 import { api } from "@/lib/client-api";
 import { formatBDT } from "@/lib/money";
 import { fmtMonth, shiftMonth } from "@/lib/dates";
 import { useUrlFilters } from "@/lib/use-url-filters";
-import { useLanguage } from "./LanguageProvider";
+import { useLanguage } from "../layout/LanguageProvider";
 
 /** One sentence about pace: what you can spend per day, where this month is heading, or how a past month ended. */
 export function paceText(d) {

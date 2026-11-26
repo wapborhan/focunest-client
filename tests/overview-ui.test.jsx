@@ -4,7 +4,7 @@ import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 const nav = vi.hoisted(() => ({ replace: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: nav.replace, refresh: vi.fn() }), usePathname: () => "/dashboard", useSearchParams: () => new URLSearchParams() }));
-import OverviewView from "@/components/OverviewView";
+import OverviewView from "@/components/dashboard/OverviewView";
 Element.prototype.scrollIntoView = vi.fn();
 afterEach(() => { cleanup(); nav.replace.mockReset(); });
 const data = { range: { from: "2026-11-01", to: "2026-11-30" }, totals: { incomeMinor: 9700000, expenseMinor: 3250000 }, balances: { availableMinor: 28270000 }, loans: { lentOutstandingMinor: 500000, borrowedOutstandingMinor: 120000, overdueCount: 0 } };

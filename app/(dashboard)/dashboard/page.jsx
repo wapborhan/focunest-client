@@ -3,7 +3,7 @@ import { dhakaToday } from "@/lib/dates";
 import { resolvePeriod } from "@/lib/period";
 import { getOverview } from "@/lib/services/overview";
 import { getAnalytics, getDay, getIbadahRangeSummary } from "@/lib/services/ibadat";
-import OverviewView from "@/components/OverviewView";
+import OverviewView from "@/components/dashboard/OverviewView";
 export const metadata = { title: "Dashboard" };
 export const dynamic = "force-dynamic";   // financial totals must never be served from a cache
 export default async function Page({ searchParams }) {

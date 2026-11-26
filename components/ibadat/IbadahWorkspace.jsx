@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import DatePicker from "@/components/ui/DatePicker";
-import { useLanguage } from "@/components/LanguageProvider";
+import { useLanguage } from "@/components/layout/LanguageProvider";
 import { api } from "@/lib/client-api";
 import { addDays } from "@/lib/dates";
 import { LABELS } from "@/lib/ibadat/constants";

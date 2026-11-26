@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/components/layout/ThemeProvider";
 import { chartColors } from "@/lib/chart-colors";
 import { LABELS } from "@/lib/ibadat/constants";
 import PrayerStreaks from "./PrayerStreaks";

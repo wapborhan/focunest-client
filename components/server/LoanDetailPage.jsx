@@ -3,7 +3,7 @@ import { requirePageUser } from "@/lib/auth";
 import { getLoan } from "@/lib/services/loans";
 import { listAccounts } from "@/lib/services/accounts";
 import { loanHref } from "@/lib/loan-routes";
-import LoanDetail from "../LoanDetail";
+import LoanDetail from "../cash/LoanDetail";
 export default async function LoanDetailPage({ direction, params }) {
   const user = await requirePageUser(); const { id } = await params; let loan, accounts;
   try { [loan, accounts] = await Promise.all([getLoan(user.uid, id), listAccounts(user.uid)]); }

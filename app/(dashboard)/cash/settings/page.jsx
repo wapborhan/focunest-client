@@ -1,7 +1,7 @@
 import { requirePageUser } from "@/lib/auth";
 import { flat } from "@/lib/search-params";
 import { listCategoriesForManagement } from "@/lib/services/categories";
-import CategoriesView from "@/components/CategoriesView";
+import CategoriesView from "@/components/cash/CategoriesView";
 export const metadata = { title: "Cash settings · Categories" };
 export default async function Page({ searchParams }) {
   const user = await requirePageUser(); const { kind } = flat(await searchParams);

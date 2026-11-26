@@ -1,7 +1,7 @@
 import { ShieldCheck, WalletCards, LineChart } from "lucide-react";
-import Logo from "@/components/Logo";
-import LoginForm from "@/components/LoginForm";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
+import Logo from "@/components/layout/Logo";
+import LoginForm from "@/components/layout/LoginForm";
+import ThemeSwitcher from "@/components/layout/ThemeSwitcher";
 export const metadata = { title: "Sign in", description: "Sign in to My Life Manager with Google to track income, expenses, loans and accounts in one place.", alternates: { canonical: "/login" }, robots: { index: true, follow: true } };
 const POINTS = [[WalletCards, "Every account in one place", "Cash, bank and mobile banking, with transfers that always balance."], [LineChart, "Clear, honest numbers", "Loans and transfers never get counted as income or spending."], [ShieldCheck, "Private by design", "Google sign-in only. Your records are visible to you alone."]];
 export default function LoginPage() {

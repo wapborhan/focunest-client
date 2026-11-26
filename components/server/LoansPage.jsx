@@ -3,7 +3,7 @@ import { parseQuery } from "@/lib/search-params";
 import { listLoansQuery } from "@/lib/schemas/loan";
 import { listLoans } from "@/lib/services/loans";
 import { listAccounts } from "@/lib/services/accounts";
-import LoansView from "../LoansView";
+import LoansView from "../cash/LoansView";
 /** One page component for both sections. The direction comes from the route, never from the URL's query string. */
 export default async function LoansPage({ direction, searchParams }) {
   const user = await requirePageUser();

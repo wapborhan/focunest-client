@@ -1,7 +1,7 @@
 import { requirePageUser } from "@/lib/auth";
 import { resolveMonth } from "@/lib/period";
 import { getBudgetStatus } from "@/lib/services/budgets";
-import BudgetView from "@/components/BudgetView";
+import BudgetView from "@/components/cash/BudgetView";
 export const metadata = { title: "Budget" };
 export default async function Page({ searchParams }) {
   const user = await requirePageUser();

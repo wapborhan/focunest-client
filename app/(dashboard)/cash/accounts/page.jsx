@@ -1,7 +1,7 @@
 import { requirePageUser } from "@/lib/auth";
 import { flat } from "@/lib/search-params";
 import { listAccounts } from "@/lib/services/accounts";
-import AccountsView from "@/components/AccountsView";
+import AccountsView from "@/components/cash/AccountsView";
 export const metadata = { title: "Accounts" };
 export default async function Page({ searchParams }) {
   const user = await requirePageUser(); const { type } = flat(await searchParams);

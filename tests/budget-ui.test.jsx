@@ -7,12 +7,12 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: nav.replace, re
 vi.mock("recharts", async () => { const React = await import("react"); const C = ({ children }) => React.createElement("div", null, children); return { ResponsiveContainer: C, BarChart: C, LineChart: C, Bar: C, Line: C, XAxis: C, YAxis: C, Tooltip: C, Legend: C, CartesianGrid: C, ReferenceLine: C }; });
 const apiMock = vi.fn();
 vi.mock("@/lib/client-api", () => ({ api: (...a) => apiMock(...a) }));
-import BudgetView, { paceText } from "@/components/BudgetView";
-import BudgetBar from "@/components/BudgetBar";
-import BudgetHint from "@/components/BudgetHint";
-import BudgetPanel from "@/components/BudgetPanel";
-import TransactionForm from "@/components/TransactionForm";
-import DashboardView from "@/components/DashboardView";
+import BudgetView, { paceText } from "@/components/cash/BudgetView";
+import BudgetBar from "@/components/cash/BudgetBar";
+import BudgetHint from "@/components/cash/BudgetHint";
+import BudgetPanel from "@/components/cash/BudgetPanel";
+import TransactionForm from "@/components/cash/TransactionForm";
+import DashboardView from "@/components/cash/DashboardView";
 import { resolveMonth } from "@/lib/period";
 import { currentMonth } from "@/lib/dates";
 Element.prototype.scrollIntoView = vi.fn();

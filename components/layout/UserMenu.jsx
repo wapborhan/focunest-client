@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronDown, LogOut, Settings } from "lucide-react";
 import { toast } from "sonner";
-import Popover from "./ui/Popover";
+import Popover from "../ui/Popover";
 import { signOutEverywhere } from "@/lib/firebase-client";
 
 function Avatar({ user, size = 36 }) {

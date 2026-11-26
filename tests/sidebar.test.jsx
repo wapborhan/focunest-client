@@ -4,7 +4,7 @@ import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 let path = "/dashboard";
 vi.mock("next/navigation", () => ({ usePathname: () => path }));
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/layout/Sidebar";
 afterEach(cleanup);
 const btn = (n) => screen.getByRole("button", { name: new RegExp(n) });
 const link = (n) => screen.queryByRole("link", { name: new RegExp(n) });
