@@ -8,6 +8,7 @@ import {
 } from "@/lib/ibadat/prayer-times";
 import { en } from "@/lib/i18n/en";
 import { bn } from "@/lib/i18n/bn";
+import { getBanglaDate, getHijriDate } from "@/lib/calendar-dates";
 import {
   updateSalahSchema,
   updateSawmSchema,
@@ -110,6 +111,13 @@ describe("Ibadah pure unit tests & schemas", () => {
     expect(streaks.fajr).toEqual({ current: 3, longest: 3 });
     expect(streaks.isha).toEqual({ current: 0, longest: 1 });
     expect(streaks.dhuhr).toEqual({ current: 0, longest: 0 });
+  });
+
+  it("computes Bangla and Hijri calendar dates", () => {
+    expect(getBanglaDate("2026-11-27", "en")).toBe("12 Agrahayan 1433");
+    expect(getBanglaDate("2026-11-27", "bn")).toBe("১২ অগ্রহায়ণ ১৪৩৩");
+    expect(getBanglaDate("2026-04-14", "en")).toBe("1 Boishakh 1433");
+    expect(getHijriDate(new Date("2026-11-27T00:00:00+06:00"), "en")).toBeTruthy();
   });
 
   it("keeps centralized en and bn i18n dictionaries in key parity", () => {

@@ -5,8 +5,14 @@ import { LABELS } from "@/lib/ibadat/constants";
 
 export default function WorshipModulesGrid({ day, summary, analytics, rangeSummary, periodLabel, lang = "en" }) {
   const t = LABELS[lang];
+  const isRangeMode = Boolean(rangeSummary && !(rangeSummary.daysCount === 1 && rangeSummary.from === day.date));
 
-  const modules = rangeSummary
+  const salahTodayPct = Math.round((summary.farzCompleted / 5) * 100);
+  const sawmTodayPct = day.sawm.status === "completed" ? 100 : 0;
+  const dhikrTodayPct = Math.min(100, Math.round((summary.dhikrTotal / (summary.dhikrGoal || 1)) * 100));
+  const amalTodayPct = Math.min(100, Math.round((summary.amalCount / (summary.amalGoal || 1)) * 100));
+
+  const modules = isRangeMode
     ? [
         {
           id: "salah",
@@ -21,8 +27,8 @@ export default function WorshipModulesGrid({ day, summary, analytics, rangeSumma
           id: "sawm",
           icon: UtensilsCrossed,
           title: t.tabs.sawm,
-          badge: `${rangeSummary.sawm.completed} ${t.common.days}`,
-          stat: `${rangeSummary.sawm.completed} ${t.common.completed}`,
+          badge: `${rangeSummary.sawm.pct}%`,
+          stat: `${rangeSummary.sawm.completed} ${t.common.days} ${t.common.completed}`,
           meta: periodLabel ?? `${rangeSummary.daysCount} ${t.common.days}`,
           pct: rangeSummary.sawm.pct,
         },
@@ -50,40 +56,40 @@ export default function WorshipModulesGrid({ day, summary, analytics, rangeSumma
           id: "salah",
           icon: MoonStar,
           title: t.tabs.salah,
-          badge: `${analytics?.monthly?.salahConsistencyPct ?? 0}%`,
+          badge: `${salahTodayPct}%`,
           stat: `${summary.farzCompleted}/5 ${lang === "bn" ? "ফরজ" : "Farz"}`,
           meta: `${t.common.monthly}: ${analytics?.monthly?.farzCompleted ?? 0} ${lang === "bn" ? "ফরজ" : "Farz"}`,
-          pct: Math.round((summary.farzCompleted / 5) * 100),
+          pct: salahTodayPct,
         },
         {
           id: "sawm",
           icon: UtensilsCrossed,
           title: t.tabs.sawm,
-          badge: `${analytics?.monthly?.sawm?.totalCompleted ?? 0} ${t.common.days}`,
+          badge: `${sawmTodayPct}%`,
           stat:
             day.sawm.type === "none"
               ? t.sawm.none
               : `${t.sawm[day.sawm.type] ?? day.sawm.type} · ${t.common[day.sawm.status] ?? day.sawm.status}`,
           meta: `${t.sawm.totalCompleted}: ${analytics?.monthly?.sawm?.allTimeCompleted ?? 0}`,
-          pct: day.sawm.status === "completed" ? 100 : 0,
+          pct: sawmTodayPct,
         },
         {
           id: "dhikr",
           icon: Sparkles,
           title: t.tabs.dhikr,
-          badge: `${Math.min(100, Math.round((summary.dhikrTotal / (summary.dhikrGoal || 1)) * 100))}%`,
+          badge: `${dhikrTodayPct}%`,
           stat: `${summary.dhikrTotal} / ${summary.dhikrGoal}`,
           meta: `${t.common.monthly}: ${analytics?.monthly?.dhikrTotal ?? 0}`,
-          pct: Math.min(100, Math.round((summary.dhikrTotal / (summary.dhikrGoal || 1)) * 100)),
+          pct: dhikrTodayPct,
         },
         {
           id: "amal",
           icon: HeartHandshake,
           title: t.tabs.amal,
-          badge: `${analytics?.monthly?.amalCompletionPct ?? 0}%`,
+          badge: `${amalTodayPct}%`,
           stat: `${summary.amalCount} / ${summary.amalGoal}`,
           meta: `${t.common.monthly}: ${analytics?.monthly?.amalTotal ?? 0} ${t.common.completed}`,
-          pct: Math.min(100, Math.round((summary.amalCount / (summary.amalGoal || 1)) * 100)),
+          pct: amalTodayPct,
         },
       ];
 

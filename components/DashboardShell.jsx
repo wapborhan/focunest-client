@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ChevronRight, Menu, X } from "lucide-react";
+import { ChevronRight, Menu, X, CalendarDays } from "lucide-react";
 import Sidebar from "./Sidebar";
 import UserMenu from "./UserMenu";
 import ThemeSwitcher from "./ThemeSwitcher";
@@ -10,6 +10,8 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "./LanguageProvider";
 import Logo from "./Logo";
 import { NAV, trail } from "@/lib/nav";
+import { dhakaToday } from "@/lib/dates";
+import { getBanglaDate, getGregorianDate, getHijriDate } from "@/lib/calendar-dates";
 
 const Brand = ({ label }) => (
   <Link href="/dashboard" className="flex items-center gap-3 px-5 py-5">
@@ -40,6 +42,14 @@ export default function DashboardShell({ user, children }) {
           <div className="min-w-0 flex-1">
             <nav aria-label="Breadcrumb" className="hidden items-center gap-1 text-xs text-muted sm:flex">{crumbs.map((c, i) => (<span key={c.id} className="flex items-center gap-1">{i > 0 && <ChevronRight size={12} aria-hidden />}<span className={i === crumbs.length - 1 ? "font-medium text-ink/70" : ""}>{label(c)}</span></span>))}</nav>
             <h1 className="truncate text-lg font-semibold tracking-tight sm:text-xl">{title}</h1></div>
+          <div className="hidden items-center gap-2 rounded-xl border border-line bg-surface-2 px-3 py-1.5 text-xs text-muted xl:flex" aria-label="Calendar dates">
+            <CalendarDays size={14} className="shrink-0 text-primary" aria-hidden />
+            <span className="font-medium text-ink">{getGregorianDate(new Date(), lang)}</span>
+            <span aria-hidden className="text-line-strong">·</span>
+            <span lang="bn">{getBanglaDate(dhakaToday(), lang)}</span>
+            <span aria-hidden className="text-line-strong">·</span>
+            <span>{getHijriDate(new Date(), lang)}</span>
+          </div>
           <LanguageSwitcher />
           <ThemeSwitcher />
           <UserMenu user={user} />
