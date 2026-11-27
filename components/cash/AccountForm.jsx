@@ -102,7 +102,7 @@ export default function AccountForm({ type, account, onClose, onSaved }) {
         </>}
         <Section>Opening balance</Section>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Opening balance (BDT)" error={errors.openingBalance}><input type="number" step="0.01" disabled={locked} className="field" {...register("openingBalance")} /></Field>
+          <Field label="Opening balance (৳)" error={errors.openingBalance}><input type="number" step="0.01" disabled={locked} className="field" {...register("openingBalance")} /></Field>
           <Field as="div" label="Opening date" error={errors.openingDate}><Controller control={control} name="openingDate" render={({ field }) => <DatePicker aria-label="Opening date" disabled={locked} value={field.value} onChange={field.onChange} />} /></Field></div>
         {locked && <p className="-mt-2 text-sm text-muted">Opening balance and date are locked because this account has transactions.</p>}
         <Field label="Notes"><textarea rows={2} className="field resize-none" {...register("notes")} /></Field>

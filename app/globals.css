@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 /* Every colour the UI uses is a token. The .dark block below swaps the values, so components never hard-code light or dark. */
 @theme static {
-  --font-sans: var(--font-hind), system-ui, sans-serif;
+  --font-sans: var(--font-latin), "Baloo Da 2", var(--font-hind), system-ui, sans-serif;
   --color-paper: #f3f6f5; --color-ink: #0f1f1c; --color-muted: #5b6b66; --color-line: #e2e8e5; --color-line-strong: #cbd5d1;
   --color-surface: #ffffff; --color-surface-2: #f8faf9; --color-surface-3: #eef2f0;
   --color-brand: #0f766e; --color-brand-dark: #0b4f49; --color-brand-soft: #e2f4f1; --color-accent: #14b8a6;
@@ -19,8 +19,8 @@
   --color-danger: #f87171; --color-danger-soft: #3a1b1b;
   --glow-1: #0e2f2a; --glow-2: #0e1f33; scrollbar-color: #3b524b transparent;
 }
-html { scroll-behavior: smooth; }
-body { font-size: 15px; min-height: 100vh; color: var(--color-ink);
+html { scroll-behavior: smooth; font-family: var(--font-latin), "Baloo Da 2", var(--font-hind), system-ui, sans-serif; }
+body { font-family: var(--font-latin), "Baloo Da 2", var(--font-hind), system-ui, sans-serif; font-size: 15px; min-height: 100vh; color: var(--color-ink);
   background: radial-gradient(900px 420px at 95% -8%, var(--glow-1) 0%, transparent 60%), radial-gradient(700px 380px at -5% 105%, var(--glow-2) 0%, transparent 60%), var(--color-paper); background-attachment: fixed; }
 /* Tailwind 4 resets buttons to the default cursor; restore the pointer on everything clickable. */
 a[href], button:not(:disabled), [role="button"], [role="tab"], [role="option"], [role="menuitem"], select, summary, label[for], input[type="checkbox"], input[type="radio"] { cursor: pointer; }

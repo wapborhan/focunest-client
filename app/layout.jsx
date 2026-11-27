@@ -1,11 +1,17 @@
-import { Hind_Siliguri } from "next/font/google";
+import { Hind_Siliguri, Plus_Jakarta_Sans } from "next/font/google";
 import ThemeProvider from "@/components/layout/ThemeProvider";
 import LanguageProvider from "@/components/layout/LanguageProvider";
 import ThemedToaster from "@/components/layout/ThemedToaster";
 import { THEME_SCRIPT } from "@/lib/theme-script";
 import "./globals.css";
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-latin",
+  display: "swap",
+});
 const hind = Hind_Siliguri({
-  subsets: ["latin", "bengali"],
+  subsets: ["bengali"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-hind",
   display: "swap",
@@ -55,11 +61,15 @@ export const viewport = {
 };
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${jakarta.variable} ${hind.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
+        />
       </head>
-      <body className={`${hind.variable} font-sans antialiased`}>
+      <body className="font-sans antialiased">
         <ThemeProvider>
           <LanguageProvider>
             {children}

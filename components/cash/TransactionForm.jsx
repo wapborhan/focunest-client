@@ -60,7 +60,7 @@ export default function TransactionForm({ kind, tx, accounts, categories, budget
   return (
     <Dialog title={tx ? `Edit ${copy.noun}` : copy.add} onClose={onClose}>
       <form onSubmit={handleSubmit(submit)} className="space-y-4" noValidate>
-        <Field label="Amount (BDT)" error={errors.amount}><input type="number" step="0.01" inputMode="decimal" className="field" {...register("amount")} /></Field>
+        <Field label="Amount (৳)" error={errors.amount}><input type="number" step="0.01" inputMode="decimal" className="field" {...register("amount")} /></Field>
         {kind === "expense" && (acc ? (<p className={`-mt-2 text-sm ${short ? "text-danger" : "text-muted"}`} aria-live="polite">Available balance in <b className="text-ink">{acc.provider ?? acc.name}</b>: <b className={`tabular-nums ${available < 0 ? "text-danger" : "text-ink"}`}>{formatBDT(available)}</b>{short && <span role="alert"> · Not enough balance for this amount</span>}</p>)
           : <p className="-mt-2 text-sm text-muted">Choose an account to see its available balance.</p>)}
         <Field label={copy.titleLabel} error={errors.title}><input className="field" {...register("title")} /></Field>

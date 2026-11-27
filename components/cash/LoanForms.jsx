@@ -37,7 +37,7 @@ export function LoanForm({ direction, accounts, onClose, onSaved }) {
         <Field label={<>Phone <span className="font-normal text-muted">(optional)</span></>} error={errors.phone}><input type="tel" className="field" {...register("phone")} /></Field>
         <Field label={<>Address <span className="font-normal text-muted">(optional)</span></>} error={errors.address}><textarea rows={2} className="field resize-none" placeholder="House, road, area, city" {...register("address")} /></Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Amount (BDT)" error={errors.amount}><input type="number" step="0.01" inputMode="decimal" className="field" {...register("amount")} /></Field>
+          <Field label="Amount (৳)" error={errors.amount}><input type="number" step="0.01" inputMode="decimal" className="field" {...register("amount")} /></Field>
           <Field as="div" label={c.out} error={errors.accountId}><Controller control={control} name="accountId" render={({ field }) => <AccountSelect aria-label={c.out} accounts={accounts} value={field.value} onChange={field.onChange} />} /></Field>
           <Field as="div" label="Date" error={errors.date}><Controller control={control} name="date" render={({ field }) => <DatePicker aria-label="Date" value={field.value} onChange={field.onChange} />} /></Field>
           <Field as="div" label="Expected repayment" error={errors.dueDate}><Controller control={control} name="dueDate" render={({ field }) => <DatePicker aria-label="Expected repayment date" clearable placeholder="Optional" min={watch("date")} value={field.value} onChange={field.onChange} />} /></Field>
@@ -61,7 +61,7 @@ export function RepayForm({ loan, accounts, onClose, onSaved }) {
     <Dialog title={`${c.back}: ${loan.counterparty}`} onClose={onClose}>
       <p className="mb-4 rounded-xl bg-brand-soft px-4 py-3 text-sm">Outstanding <b className="text-primary-strong">{formatBDT(loan.outstandingMinor)}</b></p>
       <form onSubmit={handleSubmit(submit)} className="space-y-4" noValidate>
-        <div><Field label="Amount (BDT)" error={errors.amount}><input type="number" step="0.01" inputMode="decimal" className="field" {...register("amount")} /></Field>
+        <div><Field label="Amount (৳)" error={errors.amount}><input type="number" step="0.01" inputMode="decimal" className="field" {...register("amount")} /></Field>
           <button type="button" onClick={() => setValue("amount", loan.outstandingMinor / 100, { shouldValidate: true })} className="mt-1.5 text-sm font-medium text-primary hover:underline">Pay the full outstanding amount</button></div>
         <Field as="div" label={c.backIn} error={errors.accountId}><Controller control={control} name="accountId" render={({ field }) => <AccountSelect aria-label={c.backIn} accounts={accounts} value={field.value} onChange={field.onChange} />} /></Field>
         <Field as="div" label="Date" error={errors.date}><Controller control={control} name="date" render={({ field }) => <DatePicker aria-label="Date" min={toDhakaYmd(loan.date)} value={field.value} onChange={field.onChange} />} /></Field>

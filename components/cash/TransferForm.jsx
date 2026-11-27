@@ -42,7 +42,7 @@ export default function TransferForm({ accounts, onClose, onSaved }) {
           <div className="flex justify-center text-primary"><span className="grid h-8 w-8 place-items-center rounded-full bg-brand-soft"><ArrowDown size={16} aria-hidden /></span></div>
           <Field as="div" label="To" error={errors.toAccountId}><Controller control={control} name="toAccountId" render={({ field }) => <AccountSelect aria-label="To account" accounts={usable} exclude={from} value={field.value} onChange={field.onChange} invalid={!!errors.toAccountId} />} /><Available a={toAcc} /></Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Amount (BDT)" error={errors.amount}><input type="number" step="0.01" inputMode="decimal" className="field" {...register("amount")} /></Field>
+            <Field label="Amount (৳)" error={errors.amount}><input type="number" step="0.01" inputMode="decimal" className="field" {...register("amount")} /></Field>
             <Field as="div" label="Date" error={errors.date}><Controller control={control} name="date" render={({ field }) => <DatePicker aria-label="Date" value={field.value} onChange={field.onChange} />} /></Field></div>
           {short && <p role="alert" className="rounded-xl bg-danger-soft px-4 py-2.5 text-sm text-danger">Not enough balance. Available {formatBDT(fromAcc.balanceMinor)}.</p>}
           {!short && fromAcc && toAcc && need > 0 && <p className="rounded-xl bg-brand-soft px-4 py-2.5 text-sm text-primary-strong">After transfer: {fromAcc.name} {formatBDT(fromAcc.balanceMinor - need)}, {toAcc.name} {formatBDT(toAcc.balanceMinor + need)}</p>}

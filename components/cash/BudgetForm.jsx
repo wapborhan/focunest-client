@@ -28,7 +28,7 @@ export default function BudgetForm({ data, target = null, onClose, onSaved }) {
     <Dialog title={current != null ? "Change budget" : "Set budget"} onClose={onClose}>
       <form onSubmit={handleSubmit(submit)} className="space-y-4" noValidate>
         <Field as="div" label="Budget for" error={errors.target}><Controller control={control} name="target" render={({ field }) => <Select aria-label="Budget for" value={field.value} onChange={field.onChange} options={options} placeholder="Choose overall or a category" disabled={target != null} invalid={!!errors.target} />} /></Field>
-        <div><Field label="Monthly limit (BDT)" error={errors.amount}><input type="number" step="0.01" inputMode="decimal" className="field" {...register("amount")} /></Field>
+        <div><Field label="Monthly limit (৳)" error={errors.amount}><input type="number" step="0.01" inputMode="decimal" className="field" {...register("amount")} /></Field>
           {spent != null && <p className="mt-1.5 text-sm text-muted">Spent so far in {fmtMonth(data.month)}: <b className="text-ink">{formatBDT(spent)}</b></p>}</div>
         <Field as="div" label="Applies from"><Controller control={control} name="from" render={({ field }) => <Select aria-label="Applies from" value={field.value} onChange={field.onChange} options={[{ value: data.month, label: `From ${fmtMonth(data.month)}` }, { value: next, label: `From ${fmtMonth(next)} (next month)` }]} />} /></Field>
         <p className="text-sm text-muted">The limit carries forward every month until you change it. Earlier months keep the budget they had.</p>
