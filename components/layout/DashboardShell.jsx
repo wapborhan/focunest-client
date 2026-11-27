@@ -8,6 +8,7 @@ import UserMenu from "./UserMenu";
 import ThemeSwitcher from "./ThemeSwitcher";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "./LanguageProvider";
+import PrayerLocationControl from "@/components/ibadat/PrayerLocationControl";
 import Logo from "./Logo";
 import { NAV, trail } from "@/lib/nav";
 import { dhakaToday } from "@/lib/dates";
@@ -42,14 +43,22 @@ export default function DashboardShell({ user, children }) {
           <div className="min-w-0 flex-1">
             <nav aria-label="Breadcrumb" className="hidden items-center gap-1 text-xs text-muted sm:flex">{crumbs.map((c, i) => (<span key={c.id} className="flex items-center gap-1">{i > 0 && <ChevronRight size={12} aria-hidden />}<span className={i === crumbs.length - 1 ? "font-medium text-ink/70" : ""}>{label(c)}</span></span>))}</nav>
             <h1 className="truncate text-lg font-semibold tracking-tight sm:text-xl">{title}</h1></div>
-          <div className="hidden items-center gap-2 rounded-xl border border-line bg-surface-2 px-3 py-1.5 text-xs text-muted xl:flex" aria-label="Calendar dates">
-            <CalendarDays size={14} className="shrink-0 text-primary" aria-hidden />
-            <span className="font-medium text-ink">{getGregorianDate(new Date(), lang)}</span>
-            <span aria-hidden className="text-line-strong">·</span>
-            <span lang="bn">{getBanglaDate(dhakaToday(), lang)}</span>
-            <span aria-hidden className="text-line-strong">·</span>
-            <span>{getHijriDate(new Date(), lang)}</span>
+          <div
+            className="hidden items-center gap-1 rounded-2xl border border-line/80 bg-surface-2/80 p-1 text-xs shadow-sm xl:flex"
+            aria-label="Calendar dates"
+          >
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-surface px-2.5 py-1 font-semibold text-ink shadow-xs ring-1 ring-line/60">
+              <CalendarDays size={13} className="shrink-0 text-primary" aria-hidden />
+              {getGregorianDate(new Date(), lang)}
+            </span>
+            <span lang="bn" className="rounded-xl px-2 py-1 text-[11px] font-medium text-muted">
+              {getBanglaDate(dhakaToday(), lang)}
+            </span>
+            <span className="rounded-xl bg-brand-soft/80 px-2.5 py-1 text-[11px] font-semibold text-primary-strong">
+              {getHijriDate(new Date(), lang)}
+            </span>
           </div>
+          <PrayerLocationControl compact />
           <LanguageSwitcher />
           <ThemeSwitcher />
           <UserMenu user={user} />

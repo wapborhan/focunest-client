@@ -21,7 +21,9 @@ import ReadingTracker from "./ReadingTracker";
 import BooksLibraryView from "./BooksLibraryView";
 import IbadahAnalytics from "./IbadahAnalytics";
 
-export default function IbadahWorkspace({ view = "overview", initialDay, initialSummary, initialSettings, initialAnalytics, initialBooks = [] }) {
+const EMPTY_BOOKS = [];
+
+export default function IbadahWorkspace({ view = "overview", initialDay, initialSummary, initialSettings, initialAnalytics, initialBooks = EMPTY_BOOKS }) {
   const router = useRouter();
   const pathname = usePathname();
   const [day, setDay] = useState(initialDay);
