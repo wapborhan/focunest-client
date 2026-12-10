@@ -5,4 +5,4 @@ export function middleware(req) {
         return NextResponse.redirect(new URL("/login", req.url));
     return NextResponse.next();
 }
-export const config = { matcher: ["/dashboard/:path*", "/cash/:path*", "/ibadat/:path*", "/tasks/:path*", "/settings/:path*"] };
+export const config = { matcher: ["/dashboard/:path*", "/cash/:path*", "/ibadat/:path*", "/tasks/:path*", "/users/:path*", "/settings/:path*"] };

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { adminAuth } from "@/lib/firebase-admin";
 import { SESSION_COOKIE, SESSION_MAX_AGE_MS } from "@/lib/auth";
+import { syncUserOnLogin } from "@/lib/services/users";
 const body = z.object({ idToken: z.string().min(20) });
 export async function POST(req) {
     const parsed = body.safeParse(await req.json().catch(() => null));
@@ -13,8 +14,22 @@ export async function POST(req) {
             return NextResponse.json({ error: { code: "forbidden", message: "Google sign-in only" } }, { status: 403 });
         if (Date.now() / 1000 - decoded.auth_time > 300)
             return NextResponse.json({ error: { code: "stale", message: "Sign in again" } }, { status: 401 });
+        const userDoc = await syncUserOnLogin({
+            uid: decoded.uid,
+            email: decoded.email || "",
+            name: decoded.name || "",
+            picture: decoded.picture || "",
+        });
+        if (!userDoc.approved) {
+            const res = NextResponse.json(
+                { error: { code: "approval_required", message: "Must need admin approval to access this site." } },
+                { status: 403 }
+            );
+            res.cookies.delete(SESSION_COOKIE);
+            return res;
+        }
         const cookie = await adminAuth().createSessionCookie(parsed.data.idToken, { expiresIn: SESSION_MAX_AGE_MS });
-        const res = NextResponse.json({ ok: true });
+        const res = NextResponse.json({ ok: true, role: userDoc.role });
         res.cookies.set(SESSION_COOKIE, cookie, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: SESSION_MAX_AGE_MS / 1000 });
         return res;
     }

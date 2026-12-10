@@ -31,12 +31,12 @@ export default function DashboardShell({ user, children }) {
   useEffect(() => { const k = (e) => e.key === "Escape" && setDrawer(false); addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, []);
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[17.5rem_1fr]">
-      <aside className={`sticky top-0 hidden h-screen overflow-y-auto lg:block dark:border-r dark:border-white/10 ${SIDE}`}><Brand label={t.brand} /><Sidebar /></aside>
+      <aside className={`sticky top-0 hidden h-screen overflow-y-auto lg:block dark:border-r dark:border-white/10 ${SIDE}`}><Brand label={t.brand} /><Sidebar role={user?.role} /></aside>
       {drawer && (<div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
         <div className="animate-fade absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setDrawer(false)} />
         <div className={`animate-drawer absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto ${SIDE}`}>
           <div className="flex items-center justify-between pr-3"><Brand label={t.brand} /><button aria-label="Close menu" onClick={() => setDrawer(false)} className="rounded-lg p-2 text-white/80 hover:bg-white/10"><X size={20} /></button></div>
-          <Sidebar onNavigate={() => setDrawer(false)} /></div></div>)}
+          <Sidebar role={user?.role} onNavigate={() => setDrawer(false)} /></div></div>)}
       <div className="min-w-0">
         <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line/70 bg-surface/75 px-4 py-3 backdrop-blur-xl lg:px-8">
           <button aria-label="Open menu" onClick={() => setDrawer(true)} className="rounded-xl p-2 transition hover:bg-brand-soft lg:hidden"><Menu size={20} /></button>

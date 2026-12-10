@@ -37,7 +37,7 @@ describe("money", () => {
   });
 });
 describe("route protection", () => {
-  const prot = ["/dashboard", "/cash/dashboard", "/cash/income", "/cash/accounts/abc", "/ibadat", "/tasks", "/settings"];
+  const prot = ["/dashboard", "/cash/dashboard", "/cash/income", "/cash/accounts/abc", "/ibadat", "/tasks", "/users", "/settings"];
   it.each(prot)("redirects %s to /login without a session cookie", (p) => {
     const res = middleware(new NextRequest(`http://localhost${p}`));
     expect(res.status).toBe(307); expect(new URL(res.headers.get("location")).pathname).toBe("/login");

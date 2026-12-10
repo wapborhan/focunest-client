@@ -10,9 +10,10 @@ const groupFor = (p) => NAV.find((i) => i.children && hasActive(i, p))?.id ?? nu
 const row = "group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-all duration-200";
 
 /** Only one group is open at a time. The open group follows the route and toggles on click. */
-export default function Sidebar({ onNavigate }) {
+export default function Sidebar({ onNavigate, role }) {
   const pathname = usePathname(); const [open, setOpen] = useState(() => groupFor(pathname));
   const { lang } = useLanguage();
+  const visibleNav = NAV.filter((i) => !i.adminOnly || role === "admin");
   useEffect(() => { setOpen(groupFor(pathname)); }, [pathname]);
   const Item = ({ i, nested }) => {
     const Icon = i.icon, active = hasActive(i, pathname);
@@ -25,7 +26,7 @@ export default function Sidebar({ onNavigate }) {
   };
   return (
     <nav aria-label="Main" className="space-y-1 p-3">
-      {NAV.map((i) => {
+      {visibleNav.map((i) => {
         if (!i.children) return <Item key={i.id} i={i} />;
         const expanded = open === i.id, Icon = i.icon;
         return (
