@@ -17,7 +17,6 @@ export default function ReadingTracker({
   books = [],
   lang,
   onAddReading,
-  onDeleteReading,
   onCreateBook,
   onUpdateBook,
   onReadAgainBook,

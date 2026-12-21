@@ -8,12 +8,18 @@ export async function POST(req) {
     const parsed = body.safeParse(await req.json().catch(() => null));
     if (!parsed.success)
         return NextResponse.json({ error: { code: "invalid_input", message: "idToken required" } }, { status: 400 });
+    let decoded;
     try {
-        const decoded = await adminAuth().verifyIdToken(parsed.data.idToken, true);
-        if (decoded.firebase.sign_in_provider !== "google.com")
-            return NextResponse.json({ error: { code: "forbidden", message: "Google sign-in only" } }, { status: 403 });
-        if (Date.now() / 1000 - decoded.auth_time > 300)
-            return NextResponse.json({ error: { code: "stale", message: "Sign in again" } }, { status: 401 });
+        decoded = await adminAuth().verifyIdToken(parsed.data.idToken, true);
+    }
+    catch {
+        return NextResponse.json({ error: { code: "unauthorized", message: "Invalid token" } }, { status: 401 });
+    }
+    if (decoded.firebase.sign_in_provider !== "google.com")
+        return NextResponse.json({ error: { code: "forbidden", message: "Google sign-in only" } }, { status: 403 });
+    if (Date.now() / 1000 - decoded.auth_time > 300)
+        return NextResponse.json({ error: { code: "stale", message: "Sign in again" } }, { status: 401 });
+    try {
         const userDoc = await syncUserOnLogin({
             uid: decoded.uid,
             email: decoded.email || "",
@@ -33,8 +39,9 @@ export async function POST(req) {
         res.cookies.set(SESSION_COOKIE, cookie, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: SESSION_MAX_AGE_MS / 1000 });
         return res;
     }
-    catch {
-        return NextResponse.json({ error: { code: "unauthorized", message: "Invalid token" } }, { status: 401 });
+    catch (e) {
+        console.error("[auth/session]", e);
+        return NextResponse.json({ error: { code: "server_error", message: "Could not complete sign-in. Check database connection." } }, { status: 500 });
     }
 }
 export async function DELETE(req) {
