@@ -41,7 +41,13 @@ export async function POST(req) {
     }
     catch (e) {
         console.error("[auth/session]", e);
-        return NextResponse.json({ error: { code: "server_error", message: "Could not complete sign-in. Check database connection." } }, { status: 500 });
+        const rawMsg = e?.message || "";
+        const safeHint = rawMsg.includes("is not set")
+            ? rawMsg
+            : e?.name === "MongooseServerSelectionError"
+                ? "Database unreachable. On Vercel, ensure MongoDB Atlas Network Access allows 0.0.0.0/0."
+                : "Could not complete sign-in. Check database connection.";
+        return NextResponse.json({ error: { code: "server_error", message: safeHint } }, { status: 500 });
     }
 }
 export async function DELETE(req) {
