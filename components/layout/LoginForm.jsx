@@ -30,8 +30,12 @@ export default function LoginForm() {
     } catch (err) {
       if (err?.code === "approval_required") {
         toast.error(err.message || APPROVAL_MSG, { duration: 10000 });
+      } else if (err?.code === "auth/unauthorized-domain") {
+        toast.error("This domain is not authorized in Firebase Auth. Add your Vercel domain in Firebase Console.", { duration: 10000 });
+      } else if (err?.code === "auth/popup-closed-by-user") {
+        toast.error("Sign-in popup was closed before completing.");
       } else {
-        toast.error("Sign-in failed. Check your connection and try again.");
+        toast.error(err?.message || "Sign-in failed. Check your connection and try again.");
       }
       setBusy(false);
     }
